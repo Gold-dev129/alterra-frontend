@@ -36,13 +36,11 @@ export default function OrderConfirmed() {
 
     const handleContinueShopping = () => {
         navigate('/products');
-        window.location.hash = '#/products';
     };
 
     const handleViewOrderHistory = () => {
         const target = user ? '/my-orders' : '/signup';
         navigate(target);
-        window.location.hash = `#${target}`;
     };
 
     if (!order) return null;
@@ -58,7 +56,7 @@ export default function OrderConfirmed() {
                     
                     <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-10 text-left">
                         <h3 className="font-bold text-amber-900 mb-2">🚚 Delivery Information</h3>
-                        <p className="text-amber-800 text-sm">Delivery takes 1-2 weeks. You will receive progress notifications as your order goes through production and shipping.</p>
+                        <p className="text-amber-800 text-sm">Delivery takes 1-3 weeks. You will receive progress notifications as your order goes through production and shipping.</p>
                     </div>
 
                     <div className="bg-slate-50 rounded-2xl p-6 md:p-8 text-left border border-slate-100">

@@ -108,6 +108,15 @@ export default function ProductDetails() {
     const availableColors = (product?.colors && product.colors.length > 0) ? product.colors : defaultColors;
 
     useEffect(() => {
+        if (product?.name) {
+            document.title = product.name;
+        }
+        return () => {
+            document.title = 'ALTERRA STUDIO';
+        };
+    }, [product]);
+
+    useEffect(() => {
         if (product && availableColors.length > 0) {
             // eslint-disable-next-line react-hooks/set-state-in-effect
             setSelectedColor(availableColors[0]);

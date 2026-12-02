@@ -346,7 +346,7 @@ export default function Checkout() {
                                     </div>
                                     <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-xl">
                                         <p className="text-[11px] font-bold text-amber-800">
-                                            🚚 Delivery takes 1-2 weeks. Delivery fees are selected below and paid along with your order.
+                                            🚚 Delivery takes 1-3 weeks. Delivery fees are selected below and paid along with your order.
                                         </p>
                                     </div>
                                 </div>

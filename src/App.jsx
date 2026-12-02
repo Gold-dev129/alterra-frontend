@@ -1,4 +1,4 @@
-import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { ProductProvider, useProducts } from './context/ProductContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,6 +16,19 @@ import Checkout from './pages/Checkout';
 import Orders from './pages/Orders';
 import OrderConfirmed from './pages/OrderConfirmed';
 import { useEffect, useState } from 'react';
+
+const HashRedirect = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (window.location.hash && window.location.hash.startsWith('#/')) {
+      const target = window.location.hash.slice(1);
+      navigate(target, { replace: true });
+    }
+  }, [navigate]);
+
+  return null;
+};
 
 const ProtectedAdmin = ({ children }) => {
   const { user, isAdmin, loading } = useAuth();
@@ -89,6 +102,7 @@ function App() {
     <AuthProvider>
       <ProductProvider>
         <Router>
+          <HashRedirect />
           <ScrollToTop />
           <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
             <Toast />

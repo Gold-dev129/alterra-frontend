@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "dist/index.html"
+    }
+  },
+  "rewrites": [
+    { "source": "/product/:id", "destination": "/api/meta?id=:id" },
+    { "source": "/product/:id/", "destination": "/api/meta?id=:id" },
+    { "source": "/", "destination": "/api/meta" },
+    { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}
